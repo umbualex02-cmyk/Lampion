@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Lampion – Demo Drama Pendek</title>
+<meta name="claude:search" content="Demo aplikasi streaming drama pendek vertikal bernama Lampion. Pengguna menjelajah poster drama per genre, membuka daftar episode, menonton dalam feed vertikal yang digeser, menyimpan favorit, dan membuka episode terkunci dengan koin simulasi. Tampilan malam berwarna nila dan kuning safron, mirip aplikasi drama pendek seperti Melolo atau ReelShort.">
+<meta name="theme-color" content="#14122b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lampion">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f1e8;--fg:#1d1838;--mut:#6b6485;--card:#fff;--acc:#d9411e;--acc2:#f2b84b;--line:#e6dccd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122b;--fg:#f4eefc;--mut:#a69fc4;--card:#201d42;--acc:#f2b84b;--acc2:#e8647c;--line:#312d5c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122b;--fg:#f4eefc;--mut:#a69fc4;--card:#201d42;--acc:#f2b84b;--acc2:#e8647c;--line:#312d5c;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font-family:"Bricolage Grotesque",system-ui,sans-serif;min-height:100vh;padding-bottom:84px}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 8px}
+h1{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.coin{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:600;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 18px 14px;scrollbar-width:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:0 18px;max-width:760px;margin:0 auto}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{text-align:left;display:block;width:100%}
+.poster{aspect-ratio:3/4;border-radius:18px;background:linear-gradient(160deg,var(--a),var(--b));position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:12px}
+.poster .ic{position:absolute;top:8%;right:8%;font-size:64px;opacity:.9}
+.poster b{font-size:19px;line-height:1.1;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.card small{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+.empty{padding:40px 18px;text-align:center;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;padding:14px;font-weight:600;color:var(--mut)}
+nav button.on{color:var(--fg)}
+.layer{position:fixed;inset:0;z-index:20;display:none}
+.layer.open{display:block}
+#sheet{background:var(--bg);overflow-y:auto;padding:0 0 40px}
+#sheet .top{display:flex;gap:16px;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px}
+#sheet .poster{width:130px;flex:none}
+#sheet h2{font-size:26px;letter-spacing:-.03em;line-height:1.05}
+#sheet p{color:var(--mut);margin:8px 0;line-height:1.45;font-size:15px}
+.row{display:flex;gap:10px;padding:0 18px 18px}
+.btn{padding:12px 18px;border-radius:12px;font-weight:600;background:var(--acc);color:#fff}
+:root:not([data-theme="light"]) .btn{color:#1d1838}
+.btn.alt{background:var(--card);border:1px solid var(--line);color:var(--fg)!important}
+.eps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px}
+.ep{padding:14px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:600}
+.ep.lock{color:var(--mut)}
+.x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;z-index:3;font-size:18px}
+#player{background:#000;color:#fff}
+.feed{height:100dvh;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+.slide{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 18px calc(env(safe-area-inset-bottom,0px) + 28px);background:linear-gradient(170deg,var(--a),var(--b))}
+.slide .big{position:absolute;top:22%;left:0;right:0;text-align:center;font-size:120px;opacity:.85}
+.slide .ti{font-size:20px;font-weight:800}
+.slide .sub{font-size:13px;opacity:.8;margin:2px 0 12px}
+.cap{min-height:64px;font-size:22px;font-weight:600;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.6);max-width:78%}
+.bar{height:4px;background:rgba(255,255,255,.3);border-radius:4px;margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.side{position:absolute;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);display:flex;flex-direction:column;gap:16px}
+.side button{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.4);font-size:22px}
+.paused::after{content:"⏸";position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);font-size:56px;opacity:.85;pointer-events:none}
+.lk{position:absolute;inset:0;background:rgba(10,8,25,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:30px;z-index:2}
+.lk .btn{min-width:210px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;display:none}
+.poster::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.35),transparent 50%),linear-gradient(transparent 45%,rgba(0,0,0,.6))}
+.poster b{position:relative}
+.card .poster{box-shadow:0 8px 20px rgba(20,18,43,.25);transition:transform .2s}
+.card:active .poster{transform:scale(.97)}
+.rk{position:absolute;left:10px;top:2px;font-size:48px;font-weight:800;color:#fff;opacity:.92;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.sec{font-size:20px;font-weight:800;letter-spacing:-.02em;padding:6px 18px 10px;max-width:760px;margin:0 auto}
+.row2{display:flex;gap:12px;overflow-x:auto;padding:0 18px 18px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.row2 .card{flex:none;width:132px;scroll-snap-align:start}
+.hero{display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;width:calc(100% - 36px);max-width:724px;min-height:320px;margin:0 auto 22px;padding:20px;border-radius:26px;color:#fff;background:linear-gradient(160deg,var(--a),var(--b));box-shadow:0 14px 34px rgba(20,18,43,.35)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 78% 22%,rgba(255,255,255,.4),transparent 55%),linear-gradient(transparent 35%,rgba(0,0,0,.55))}
+.hero>*{position:relative}
+.hero .big{position:absolute;right:6px;top:4px;font-size:150px;line-height:1;text-shadow:0 0 50px rgba(255,255,255,.5)}
+.tag{align-self:flex-start;background:var(--acc2);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:8px;margin-bottom:10px}
+.ht{display:block;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1;max-width:72%}
+.hp{display:block;margin:10px 0 16px;font-size:14px;line-height:1.4;opacity:.92;max-width:82%}
+.hero .btn{align-self:flex-start;background:#fff;color:#1d1838!important}
+.srch{padding:0 18px 6px;max-width:760px;margin:0 auto}
+.srch input{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.mut{color:var(--mut);margin:6px 0 4px}.wide{display:block;width:100%;margin-top:10px}
+#shop,#cm{background:rgba(10,8,25,.65);z-index:30}#shop.open,#cm.open{display:flex}
+#shop .box,#cm .box{background:var(--bg);color:var(--fg);width:100%;max-width:600px;margin:auto auto 0;border-radius:24px 24px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.box h2{font-size:24px;letter-spacing:-.03em}
+.cl{max-height:40vh;overflow-y:auto;margin:10px 0}.cl p{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}.cl b{margin-right:6px}
+.cin{display:flex;gap:8px}.cin input{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
+.stage{position:absolute;left:0;right:0;top:42%;display:flex;justify-content:space-between;padding:0 12%;pointer-events:none}
+.ch{font-size:86px;line-height:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));opacity:.5;transition:opacity .3s,transform .3s}
+.stage[data-s="0"] .ch:first-child,.stage[data-s="1"] .ch:last-child{opacity:1;transform:translateY(-10px) scale(1.1)}
+.cap{background:rgba(255,255,255,.95);color:#1d1838;text-shadow:none;border-radius:18px 18px 18px 4px;padding:12px 16px;font-size:18px;min-height:0;width:fit-content}
+.cap:empty{display:none}
+.vid{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;background:#000;z-index:-1}
+.slide.hv::before{display:none}
+.hv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:-1;pointer-events:none}
+.hv .big,.hv .stage{display:none}
+.stage[data-s="1"]~.cap{align-self:flex-end;margin-right:62px;border-radius:18px 18px 4px 18px}
+.slide{isolation:isolate}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 28%,rgba(255,255,255,.28),transparent 55%),linear-gradient(transparent 45%,rgba(0,0,0,.7))}
+.slide .big{text-shadow:0 0 60px rgba(255,255,255,.55)}
+.heart{position:absolute;left:50%;top:45%;font-size:90px;transform:translate(-50%,-50%);pointer-events:none;z-index:3}
+@media (prefers-reduced-motion:no-preference){.feed{scroll-behavior:smooth}
+@keyframes fl{50%{transform:translateY(-12px) rotate(4deg)}}
+@keyframes cp{from{opacity:0;transform:translateY(10px)}}
+@keyframes hp{from{transform:translate(-50%,-50%) scale(.3);opacity:1}to{transform:translate(-50%,-110%) scale(1.5);opacity:0}}
+.hero .big,.slide .big{animation:fl 5s ease-in-out infinite}
+.cap.in{animation:cp .45s ease-out}
+.heart{animation:hp .8s ease-out forwards}}
+</style>
+</head>
+<body>
+<header><h1>Lampion</h1><button class="coin" id="coin" aria-label="Buka toko koin"></button></header>
+<div class="srch"><input id="q" type="search" placeholder="Cari drama atau genre" aria-label="Cari drama"></div>
+<main id="main"></main>
+<nav><button id="n0" class="on">Beranda</button><button id="n1">Tersimpan</button></nav>
+<div class="layer" id="sheet"></div>
+<div class="layer" id="player"></div>
+<div class="layer" id="shop"></div><div class="layer" id="cm"></div><div id="toast"></div>
+<script src="videos.js"></script>
+<script>
+const D=[
+{t:"Pewaris yang Menyamar",g:"Romansa",e:"🏮",c:["#d9411e","#5a1a4a"],s:"Seorang pewaris menyamar jadi kurir demi mencari orang yang tulus. Lalu ia bertemu seseorang yang menolak semua hadiahnya."},
+{t:"Kembalinya Nona Rania",g:"Balas dendam",e:"🗝️",c:["#6a2c91","#14122b"],s:"Sepuluh tahun setelah diusir dari keluarganya, Rania pulang membawa nama baru dan daftar yang belum selesai."},
+{t:"Kopi Terakhir di Gang Sempit",g:"Romansa",e:"☕",c:["#8a5a2b","#2a1a12"],s:"Warung kopi tua akan digusur. Pemilik dan pelanggan setianya punya satu bulan untuk menyelamatkannya."},
+{t:"Detektif Kos-kosan",g:"Komedi",e:"🔍",c:["#1f8a8a","#1d2a5a"],s:"Sandal hilang, kulkas dibobol, lalu ada kamar yang ternyata tidak pernah punya penghuni. Penghuni kos turun tangan."},
+{t:"Jodoh Titipan Ibu",g:"Komedi",e:"💌",c:["#e8647c","#7a2a5a"],s:"Ibu sudah memilihkan calon. Sayangnya, calonnya adalah rival kantor yang paling menyebalkan."},
+{t:"Malam di Stasiun Tua",g:"Misteri",e:"🚉",c:["#2b3a67","#0b0a1a"],s:"Kereta terakhir tidak pernah datang. Lima penumpang menyadari mereka saling mengenal, tapi tidak ingat dari mana."},
+{t:"Penjaga Menara Lampu",g:"Fantasi",e:"🗼",c:["#2a6f97","#0b1a3a"],s:"Setiap malam menara menyala sendiri. Penjaganya sadar lampu itu memanggil seseorang dari masa lalu."},
+{t:"Warisan Nenek Sumi",g:"Keluarga",e:"🧶",c:["#b5651d","#3a1a1a"],s:"Tiga cucu berebut rumah tua, sampai menemukan surat nenek yang mengubah cara mereka saling memandang."},
+{t:"Chef Pengganti",g:"Komedi",e:"🍜",c:["#e0a030","#8a2a1a"],s:"Seorang kasir mendadak jadi koki utama restoran mewah, padahal ia hanya bisa memasak mi instan."},
+{t:"Hujan di Bulan Juni",g:"Romansa",e:"🌧️",c:["#4a6fa5","#1a1a3a"],s:"Dua orang asing berbagi payung setiap hujan turun. Lalu hujan berhenti dan mereka harus saling mencari."},
+{t:"Rahasia Kembar Seberang",g:"Misteri",e:"🪞",c:["#7a2a5a","#12102a"],s:"Seorang gadis bertemu orang yang wajahnya sama persis, dan tinggal tepat di seberang jalan."},
+{t:"Naga di Atap Sekolah",g:"Fantasi",e:"🐉",c:["#2a9d6f","#0a2a2a"],s:"Anak baru menemukan naga kecil di atap sekolah, dan semua orang dewasa pura-pura tidak melihatnya."}];
+const L=["Kamu pikir aku tidak tahu?","Tunggu. Itu bukan seperti yang kamu lihat.","Malam ini, semuanya berubah.","Aku sudah menunggu hari ini sejak lama.","Jangan buka pintu itu.","Ternyata dia orang yang sama.","Kali ini aku tidak akan mundur.","Siapa yang mengirim pesan ini?","Kamu berutang penjelasan padaku."];
+const P={Romansa:["👩","👨"],"Balas dendam":["👩‍💼","🕵️"],Komedi:["🧑‍🍳","🤪"],Misteri:["🕵️","👤"],Fantasi:["🧙","🐲"],Keluarga:["👵","🧒"]};
+const CM=[["Rani","Plot twist-nya gila, nonton ulang!"],["Budi","Aktingnya bagus, bikin penasaran."],["Sari","Kapan episode berikutnya dibuka?"],["Dimas","Koinnya kebuka, ternyata worth it."],["Nadia","Bagian akhir bikin merinding."],["Fajar","Aku tim tokoh utama sampai akhir."],["Wulan","Ceritanya ringan tapi nagih."],["Eko","Suasananya dapat banget."]];
+const esc=t=>t.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const sfx=(f=660)=>{try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.2);o.start();o.stop(c.currentTime+.2)}catch(e){}};
+const V=window.VIDEOS||{},N=8,FREE=3,COST=20;
+const pj=(f,m,v)=>{try{f.contentWindow.postMessage(JSON.stringify({context:"player.js",version:"0.0.10",method:m,value:v}),"*")}catch(e){}};
+addEventListener("message",ev=>{if(typeof ev.data!="string")return;try{const m=JSON.parse(ev.data);if(m.context!="player.js")return;const f=document.querySelector(".vid[src]");if(!f)return;if(m.event=="ready")pj(f,"addEventListener","ended");if(m.event=="ended"){const ss=document.querySelectorAll("#feed .slide");if(ss[cur+1])ss[cur+1].scrollIntoView({behavior:"smooth"})}}catch(x){}});
+const $=s=>document.querySelector(s);
+let st={coins:60,fav:[],unl:{},hist:{},lk:{},cm:{},day:""},tab=0,gen="Semua",q="",cur=0,tm=null,prog=0,paused=false;
+try{Object.assign(st,JSON.parse(localStorage.getItem("lampion")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("lampion",JSON.stringify(st))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2200)};
+const poster=(d,r)=>`<div class="poster" style="--a:${d.c[0]};--b:${d.c[1]}">${r?`<span class="rk">${r}</span>`:""}<span class="ic">${d.e}</span><b>${d.t}</b></div>`;
+const locked=(i,e)=>e>=FREE&&!st.unl[i+"-"+e];
+function home(){
+ $("#coin").textContent="🪙 "+st.coins;
+ const H=D[1],hs=Object.entries(st.hist).sort((a,b)=>b[1].t-a[1].t).slice(0,6),cw=hs.length?`<h3 class="sec">Lanjut menonton</h3><div class="row2">${hs.map(([i,h])=>`<button class="card" data-i="${i}" data-r="${h.e}">${poster(D[i])}<small>Lanjut episode ${h.e+1}</small></button>`).join("")}</div>`:"",extra=q?`<h3 class="sec">Hasil untuk "${q}"</h3>`:tab==1?`<h3 class="sec">Tersimpan</h3>`:gen=="Semua"?`<button class="hero card" data-i="1" style="--a:${H.c[0]};--b:${H.c[1]}"><span class="big">${H.e}</span><span class="tag">Sedang naik</span><span class="ht">${H.t}</span><span class="hp">${H.s}</span><span class="btn">Tonton sekarang</span></button>${cw}<h3 class="sec">Terpopuler</h3><div class="row2">${[1,0,4,2,5].map((i,r)=>`<button class="card" data-i="${i}">${poster(D[i],r+1)}</button>`).join("")}</div><h3 class="sec">Semua drama</h3>`:`<h3 class="sec">${gen}</h3>`;
+ const gs=["Semua","Romansa","Balas dendam","Komedi","Misteri","Fantasi","Keluarga"];
+ let list=D.map((d,i)=>({d,i})).filter(x=>(tab==1?st.fav.includes(x.i):(q||gen=="Semua"||x.d.g==gen))&&(!q||(x.d.t+" "+x.d.g).toLowerCase().includes(q)));
+ $("#main").innerHTML=(tab==0&&!q?`<div class="chips">${gs.map(g=>`<button class="chip ${g==gen?"on":""}" data-g="${g}">${g}</button>`).join("")}</div>`:"")+
+ extra+(list.length?`<div class="grid">${list.map(x=>`<button class="card" data-i="${x.i}">${poster(x.d)}<small>${x.d.g} · ${N} episode</small></button>`).join("")}</div>`:`<p class="empty">${q?"Drama tidak ditemukan. Coba kata lain atau nama genre.":"Belum ada drama tersimpan. Buka sebuah drama, lalu tekan Simpan."}</p>`);
+}
+$("#main").onclick=e=>{const g=e.target.closest("[data-g]"),c=e.target.closest("[data-i]");if(g){gen=g.dataset.g;home()}if(c)c.dataset.r?play(+c.dataset.i,+c.dataset.r):detail(+c.dataset.i)};
+[0,1].forEach(k=>$("#n"+k).onclick=()=>{tab=k;$("#n0").classList.toggle("on",!k);$("#n1").classList.toggle("on",!!k);home()});
+function detail(i){
+ const d=D[i],f=st.fav.includes(i),s=$("#sheet");
+ s.innerHTML=`<button class="x" id="cl" aria-label="Tutup">✕</button><div class="top">${poster(d)}<div><h2>${d.t}</h2><p>${d.g} · ${N} episode</p><p>${d.s}</p></div></div>
+ <div class="row"><button class="btn" id="w">Tonton episode 1</button><button class="btn alt" id="f">${f?"Tersimpan":"Simpan"}</button></div>
+ <div class="eps">${Array.from({length:N},(_,e)=>`<button class="ep ${locked(i,e)?"lock":""}" data-e="${e}">${locked(i,e)?"🔒 ":""}${e+1}</button>`).join("")}</div>`;
+ s.classList.add("open");
+ $("#cl").onclick=()=>{s.classList.remove("open");home()};
+ $("#w").onclick=()=>play(i,0);
+ $("#f").onclick=()=>{st.fav=f?st.fav.filter(x=>x!=i):[...st.fav,i];save();detail(i);toast(f?"Dihapus dari Tersimpan":"Disimpan")};
+ s.querySelector(".eps").onclick=e=>{const b=e.target.closest("[data-e]");if(b)play(i,+b.dataset.e)};
+}
+function play(i,e0){
+ const d=D[i],p=$("#player");
+ p.innerHTML=`<button class="x" id="pc" aria-label="Tutup pemutar">✕</button><div class="feed" id="feed">${Array.from({length:N},(_,e)=>`<section class="slide" data-e="${e}" style="--a:${d.c[0]};--b:${d.c[1]}"></section>`).join("")}</div>`;
+ p.classList.add("open");
+ const feed=$("#feed");
+ feed.querySelectorAll(".slide").forEach(s=>fill(s,i,+s.dataset.e));
+ feed.style.scrollBehavior="auto";feed.scrollTop=e0*feed.clientHeight;feed.style.scrollBehavior="";
+ $("#pc").onclick=()=>{clearInterval(tm);p.classList.remove("open");p.innerHTML="";detail(i)};
+ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&x.intersectionRatio>.6)start(i,+x.target.dataset.e)}),{root:feed,threshold:.6});
+ feed.querySelectorAll(".slide").forEach(s=>io.observe(s));
+ feed.addEventListener("click",ev=>{if(ev.target.closest("button"))return;paused=!paused;const cs=feed.querySelectorAll(".slide")[cur];cs.classList.toggle("paused",paused);const vf=cs.querySelector(".vid");if(vf)pj(vf,paused?"pause":"play")});
+}
+function fill(s,i,e){
+ const d=D[i],lk=locked(i,e),fv=st.fav.includes(i),key=i+"-"+e,base=120+((i*37+e*53)%900);s.classList.toggle("hv",!!V[key]&&!lk);
+ s.innerHTML=`${V[key]&&!lk?`<iframe class="vid" data-v="${V[key]}" allow="autoplay; fullscreen; picture-in-picture" title="Video episode"></iframe>`:""}<div class="big">${d.e}</div><div class="stage" data-s="0"><span class="ch">${P[d.g][0]}</span><span class="ch">${P[d.g][1]}</span></div>${lk?`<div class="lk"><div style="font-size:44px">🔒</div><b style="font-size:22px">Episode ${e+1} terkunci</b><span style="opacity:.8">Buka dengan ${COST} koin. Kamu punya ${st.coins} koin.</span><button class="btn" data-a="u">Buka episode</button><button class="btn alt" data-a="t">Tambah 40 koin (demo)</button></div>`:""}
+ <div class="side"><button data-a="l" aria-label="Suka">${st.lk[key]?"❤️":"♡"}</button><button data-a="c" aria-label="Komentar">💬</button><button data-a="s" aria-label="Simpan">${fv?"★":"☆"}</button></div>
+ <div class="ti">${d.t}</div><div class="sub">Episode ${e+1} dari ${N} · <span class="lc">${(base+(st.lk[key]?1:0)).toLocaleString("id-ID")}</span> suka</div><div class="cap"></div><div class="bar"><i></i></div>`;
+ s.onclick=ev=>{const a=ev.target.closest("[data-a]");if(!a)return;ev.stopPropagation();const k=a.dataset.a;
+  if(k=="u"){if(st.coins<COST)return toast("Koin tidak cukup");st.coins-=COST;st.unl[i+"-"+e]=1;save();sfx(700);fill(s,i,e);start(i,e);toast("Episode dibuka")}
+  if(k=="t"){st.coins+=40;save();fill(s,i,e)}
+  if(k=="c")return cmt(i,e);if(k=="l"){const on=!st.lk[key];st.lk[key]=on?1:0;save();a.textContent=on?"❤️":"♡";s.querySelector(".lc").textContent=(base+(on?1:0)).toLocaleString("id-ID");if(on){sfx(520);const h=document.createElement("span");h.className="heart";h.textContent="❤️";s.appendChild(h);setTimeout(()=>h.remove(),800)}}
+  if(k=="s"){st.fav=st.fav.includes(i)?st.fav.filter(x=>x!=i):[...st.fav,i];save();a.textContent=st.fav.includes(i)?"★":"☆";toast(st.fav.includes(i)?"Disimpan":"Dihapus dari Tersimpan")}};
+}
+function start(i,e){
+ clearInterval(tm);cur=e;prog=0;paused=false;document.querySelectorAll(".vid").forEach(f=>f.removeAttribute("src"));
+ const ss=$("#feed").querySelectorAll(".slide");ss.forEach(s=>s.classList.remove("paused"));
+ const s=ss[e];if(locked(i,e))return;st.hist[i]={e,t:Date.now()};save();const vf=s.querySelector(".vid");if(vf){vf.src="https://player.mediadelivery.net/embed/"+vf.dataset.v+"?autoplay=true&loop=false&muted=false&preload=true";return}
+ const cap=s.querySelector(".cap"),bar=s.querySelector(".bar i");
+ tm=setInterval(()=>{if(paused)return;prog+=100;
+  bar.style.width=Math.min(100,prog/90)+"%";
+  const tx=L[(i+e*2+Math.floor(prog/3000))%L.length];if(cap.textContent!=tx){cap.textContent=tx;s.querySelector(".stage").dataset.s=Math.floor(prog/3000)%2;cap.classList.remove("in");void cap.offsetWidth;cap.classList.add("in")}
+  if(prog>=9000){clearInterval(tm);if(e<N-1)ss[e+1].scrollIntoView({behavior:"smooth"})}},100);
+}
+function add(n){st.coins+=n;save();sfx(880);toast("+"+n+" koin");$("#coin").textContent="🪙 "+st.coins;if($("#shop").classList.contains("open"))shop()}
+function shop(){const s=$("#shop");
+ s.innerHTML=`<div class="box"><h2>Toko koin</h2><p class="mut">Saldo: 🪙 ${st.coins}. Semua di sini simulasi, tanpa pembayaran sungguhan.</p><button class="btn wide" data-k="ad">Tonton iklan, dapat 10 koin</button><button class="btn alt wide" data-k="p50">Paket 50 koin · gratis (demo)</button><button class="btn alt wide" data-k="p150">Paket 150 koin · gratis (demo)</button><button class="btn alt wide" data-k="x">Tutup</button></div>`;
+ s.classList.add("open");
+ s.onclick=ev=>{const b=ev.target.closest("[data-k]"),k=b&&b.dataset.k;if(ev.target==s||k=="x")return s.classList.remove("open");if(!k)return;
+  if(k=="ad"){let n=5;b.disabled=true;b.textContent="Iklan simulasi… 5";const t=setInterval(()=>{if(n<=1){clearInterval(t);add(10);return}n--;b.textContent="Iklan simulasi… "+n},1000);return}
+  add(k=="p50"?50:150)}}
+function cmt(i,e){const k=i+"-"+e,s=$("#cm");paused=true;
+ const mine=(st.cm[k]||[]).map(t=>["Kamu",esc(t)]),oth=[0,1,2,3].map(n=>CM[(i+e+n*2)%CM.length]);
+ s.innerHTML=`<div class="box"><h2>Komentar</h2><div class="cl">${[...mine,...oth].map(c=>`<p><b>${c[0]}</b>${c[1]}</p>`).join("")}</div><div class="cin"><input id="ci" maxlength="120" placeholder="Tulis komentar" aria-label="Tulis komentar"><button class="btn" id="cs">Kirim</button></div></div>`;
+ s.classList.add("open");
+ s.onclick=ev=>{if(ev.target==s){s.classList.remove("open");paused=false}};
+ $("#cs").onclick=()=>{const v=$("#ci").value.trim();if(!v)return;(st.cm[k]=st.cm[k]||[]).unshift(v);save();sfx(600);cmt(i,e)}}
+$("#coin").onclick=shop;
+$("#q").oninput=ev=>{q=ev.target.value.toLowerCase().replace(/[<>&"']/g,"").trim();home()};
+const td=new Date().toDateString();if(st.day!=td){st.day=td;st.coins+=10;save();setTimeout(()=>toast("Hadiah harian: +10 koin"),700)}
+home();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
