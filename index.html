@@ -12,7 +12,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f1e8;--fg:#1d1838;--mut:#6b6485;--card:#fff;--acc:#d9411e;--acc2:#f2b84b;--line:#e6dccd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122b;--fg:#f4eefc;--mut:#a69fc4;--card:#201d42;--acc:#f2b84b;--acc2:#e8647c;--line:#312d5c;color-scheme:dark}}
@@ -85,6 +85,7 @@ nav button.on{color:var(--fg)}
 .ht{display:block;font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1;max-width:72%}
 .hp{display:block;margin:10px 0 16px;font-size:14px;line-height:1.4;opacity:.92;max-width:82%}
 .hero .btn{align-self:flex-start;background:#fff;color:#1d1838!important}
+.lg{text-align:center;padding:26px 18px 8px;font-size:13px}.lg a{color:var(--mut)}
 .srch{padding:0 18px 6px;max-width:760px;margin:0 auto}
 .srch input{width:100%;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:inherit}
 .mut{color:var(--mut);margin:6px 0 4px}.wide{display:block;width:100%;margin-top:10px}
@@ -114,13 +115,51 @@ nav button.on{color:var(--fg)}
 .hero .big,.slide .big{animation:fl 5s ease-in-out infinite}
 .cap.in{animation:cp .45s ease-out}
 .heart{animation:hp .8s ease-out forwards}}
+body{padding-bottom:92px}
+.sb{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 6px 0 14px}
+.sb input{flex:1;min-width:0;width:auto;border:0;border-radius:0;background:none;padding:14px 4px;outline:0}
+.sb button{border-left:1px solid var(--line);padding:6px 12px;font-weight:600}
+.qk{display:flex;gap:10px;padding:8px 14px 14px;max-width:760px;margin:0 auto}
+.qk button{flex:1;padding:12px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qk button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.mas{columns:2;column-gap:12px;padding:0 14px;max-width:760px;margin:0 auto}
+@media(min-width:640px){.mas{columns:3}}
+.mc{break-inside:avoid;margin-bottom:12px;display:block;width:100%;text-align:left;background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.mc .poster{border-radius:0;aspect-ratio:var(--r,3/4);box-shadow:none;justify-content:flex-start;align-items:center;text-align:center;padding-top:16px}
+.poster b{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800}
+.mc .poster b{font-size:25px;line-height:1.05}
+.mc .poster .ic{top:auto;right:auto;left:50%;bottom:14%;transform:translateX(-50%);font-size:96px}
+.mc .rk{left:auto;right:10px;top:auto;bottom:6px;font-size:34px}
+.vw{position:absolute;left:10px;bottom:9px;font-size:13px;font-weight:600;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.vw i{font-style:normal;display:inline-block}
+.nb{position:absolute;top:8px;left:8px;background:var(--acc2);color:#fff;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;z-index:1}
+.meta{display:block;padding:10px 12px 12px}
+.meta b{display:block;font-size:16px;line-height:1.2}
+.meta small{display:block;margin-top:4px;color:var(--mut);font-size:13px}
+.vip{padding:16px;background:linear-gradient(150deg,#3a2466,#1a1438);color:#fff}
+.vip b{display:block;font-size:20px;letter-spacing:-.02em}
+.vip small{display:block;margin:6px 0 14px;opacity:.8;font-size:13px;line-height:1.35}
+.vip .btn{display:block;width:100%;text-align:center;background:rgba(255,255,255,.15);color:#fff!important}
+.kg{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.me{padding:10px 18px;max-width:600px;margin:0 auto;text-align:center}
+.av{width:84px;height:84px;border-radius:50%;background:linear-gradient(150deg,var(--acc2),var(--acc));display:flex;align-items:center;justify-content:center;font-size:42px;margin:6px auto 10px}
+.stats{display:flex;gap:10px;margin:18px 0 8px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px;font-size:13px;color:var(--mut)}
+.stats b{display:block;font-size:22px;color:var(--fg)}
+.me .btn{text-align:center;text-decoration:none}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;font-size:11px;font-weight:600}
+nav button.on{color:var(--acc)}
+nav i{font-style:normal;font-size:21px;line-height:1.1}
+.bd{position:absolute;top:2px;left:calc(50% + 6px);background:var(--acc2);color:#fff;border-radius:99px;font-size:11px;min-width:18px;padding:1px 5px;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){.vw i{animation:fk 1.3s ease-in-out infinite}@keyframes fk{50%{transform:scale(1.25) rotate(-8deg)}}.mc{transition:transform .15s}.mc:active{transform:scale(.97)}}
 </style>
 </head>
 <body>
 <header><h1>Lampion</h1><button class="coin" id="coin" aria-label="Buka toko koin"></button></header>
-<div class="srch"><input id="q" type="search" placeholder="Cari drama atau genre" aria-label="Cari drama"></div>
+<div class="srch"><div class="sb"><span>🔍</span><input id="q" type="search" placeholder="Cari drama atau genre" aria-label="Cari drama"><button type="button" id="qb">Cari</button></div></div>
 <main id="main"></main>
-<nav><button id="n0" class="on">Beranda</button><button id="n1">Tersimpan</button></nav>
+<footer class="lg"><a href="legal.html">Kebijakan Privasi dan Syarat Penggunaan</a></footer>
+<nav><button data-n="cup"><i>🎬</i>Cuplikan</button><button data-n="home" class="on"><i>🧭</i>Temukan</button><button data-n="gift"><i>🎁</i>Hadiah</button><button data-n="fav"><i>🔖</i>Daftar Saya<u class="bd" id="bd"></u></button><button data-n="me"><i>👤</i>Saya</button></nav>
 <div class="layer" id="sheet"></div>
 <div class="layer" id="player"></div>
 <div class="layer" id="shop"></div><div class="layer" id="cm"></div><div id="toast"></div>
@@ -152,18 +191,38 @@ let st={coins:60,fav:[],unl:{},hist:{},lk:{},cm:{},day:""},tab=0,gen="Semua",q="
 try{Object.assign(st,JSON.parse(localStorage.getItem("lampion")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("lampion",JSON.stringify(st))}catch(e){}};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(t.h);t.h=setTimeout(()=>t.style.display="none",2200)};
-const poster=(d,r)=>`<div class="poster" style="--a:${d.c[0]};--b:${d.c[1]}">${r?`<span class="rk">${r}</span>`:""}<span class="ic">${d.e}</span><b>${d.t}</b></div>`;
+const poster=(d,r,x)=>`<div class="poster" style="--a:${d.c[0]};--b:${d.c[1]}">${r?`<span class="rk">${r}</span>`:""}<span class="ic">${d.e}</span><b>${d.t}</b>${x||""}</div>`;
 const locked=(i,e)=>e>=FREE&&!st.unl[i+"-"+e];
+const GS=["Semua","Romansa","Balas dendam","Komedi","Misteri","Fantasi","Keluarga"];
+const VW=[2.4,9.9,3.2,5.5,1.8,4.7,2.1,1.4,3.9,2.6,1.1,6.3],AR=["3/4.3","3/3.3","3/3.9","3/3.1","3/4","3/3.5"];
+let sort="";
+const vt=n=>n.toFixed(1).replace(".",",")+" jt";
+const card=(i,r,nw)=>`<button class="mc" data-i="${i}" style="--r:${AR[i%6]}">${poster(D[i],r,`<span class="vw"><i>🔥</i> ${vt(VW[i])}</span>${nw?`<span class="nb">Baru</span>`:""}`)}<span class="meta"><b>${D[i].t}</b><small>${D[i].g} | ${N} episode</small></span></button>`;
 function home(){
  $("#coin").textContent="🪙 "+st.coins;
- const H=D[1],hs=Object.entries(st.hist).sort((a,b)=>b[1].t-a[1].t).slice(0,6),cw=hs.length?`<h3 class="sec">Lanjut menonton</h3><div class="row2">${hs.map(([i,h])=>`<button class="card" data-i="${i}" data-r="${h.e}">${poster(D[i])}<small>Lanjut episode ${h.e+1}</small></button>`).join("")}</div>`:"",extra=q?`<h3 class="sec">Hasil untuk "${q}"</h3>`:tab==1?`<h3 class="sec">Tersimpan</h3>`:gen=="Semua"?`<button class="hero card" data-i="1" style="--a:${H.c[0]};--b:${H.c[1]}"><span class="big">${H.e}</span><span class="tag">Sedang naik</span><span class="ht">${H.t}</span><span class="hp">${H.s}</span><span class="btn">Tonton sekarang</span></button>${cw}<h3 class="sec">Terpopuler</h3><div class="row2">${[1,0,4,2,5].map((i,r)=>`<button class="card" data-i="${i}">${poster(D[i],r+1)}</button>`).join("")}</div><h3 class="sec">Semua drama</h3>`:`<h3 class="sec">${gen}</h3>`;
- const gs=["Semua","Romansa","Balas dendam","Komedi","Misteri","Fantasi","Keluarga"];
- let list=D.map((d,i)=>({d,i})).filter(x=>(tab==1?st.fav.includes(x.i):(q||gen=="Semua"||x.d.g==gen))&&(!q||(x.d.t+" "+x.d.g).toLowerCase().includes(q)));
- $("#main").innerHTML=(tab==0&&!q?`<div class="chips">${gs.map(g=>`<button class="chip ${g==gen?"on":""}" data-g="${g}">${g}</button>`).join("")}</div>`:"")+
- extra+(list.length?`<div class="grid">${list.map(x=>`<button class="card" data-i="${x.i}">${poster(x.d)}<small>${x.d.g} · ${N} episode</small></button>`).join("")}</div>`:`<p class="empty">${q?"Drama tidak ditemukan. Coba kata lain atau nama genre.":"Belum ada drama tersimpan. Buka sebuah drama, lalu tekan Simpan."}</p>`);
+ const bd=$("#bd");bd.textContent=st.fav.length;bd.style.display=st.fav.length?"":"none";
+ if(tab==2)return me();
+ const ids=D.map((d,i)=>i).filter(i=>(tab==1?st.fav.includes(i):(q||gen=="Semua"||D[i].g==gen))&&(!q||(D[i].t+" "+D[i].g).toLowerCase().includes(q)));
+ if(sort=="rank")ids.sort((a,b)=>VW[b]-VW[a]);else if(sort=="new")ids.reverse();
+ const bs=tab==0&&!q,on=k=>sort==k?"on":"";
+ const qk=bs?`<div class="qk"><button data-s="kat" class="${gen!="Semua"?"on":""}">🗂️ ${gen!="Semua"?gen:"Kategori"}</button><button data-s="rank" class="${on("rank")}">🏆 Peringkat</button><button data-s="new" class="${on("new")}">✨ Baru tayang</button></div>`:"";
+ const hs=Object.entries(st.hist).sort((a,b)=>b[1].t-a[1].t).slice(0,6);
+ const cw=bs&&gen=="Semua"&&!sort&&hs.length?`<h3 class="sec">Lanjut menonton</h3><div class="row2">${hs.map(([i,h])=>`<button class="card" data-i="${i}" data-r="${h.e}">${poster(D[i])}<small>Lanjut episode ${h.e+1}</small></button>`).join("")}</div>`:"";
+ const hd=q?`Hasil untuk "${q}"`:tab==1?"Daftar Saya":sort=="rank"?"Peringkat teratas":sort=="new"?"Baru tayang":"";
+ const cs=ids.map((i,n)=>card(i,sort=="rank"?n+1:0,sort=="new"&&n<3));
+ if(bs&&cs.length>1)cs.splice(1,0,`<div class="mc vip"><b>Lampion Plus</b><small>Tanpa iklan simulasi. Gratis selama masa demo.</small><button class="btn" data-s="plus">Coba</button></div>`);
+ $("#main").innerHTML=qk+cw+(hd?`<h3 class="sec">${hd}</h3>`:"")+(cs.length?`<div class="mas">${cs.join("")}</div>`:`<p class="empty">${q?"Drama tidak ditemukan. Coba kata lain atau nama genre.":"Belum ada drama di Daftar Saya. Buka sebuah drama, lalu tekan Simpan."}</p>`);
 }
-$("#main").onclick=e=>{const g=e.target.closest("[data-g]"),c=e.target.closest("[data-i]");if(g){gen=g.dataset.g;home()}if(c)c.dataset.r?play(+c.dataset.i,+c.dataset.r):detail(+c.dataset.i)};
-[0,1].forEach(k=>$("#n"+k).onclick=()=>{tab=k;$("#n0").classList.toggle("on",!k);$("#n1").classList.toggle("on",!!k);home()});
+function me(){const hc=Object.keys(st.hist).length;
+ $("#main").innerHTML=`<div class="me"><div class="av">👤</div><h2>Penonton Lampion</h2><p class="mut">Data tersimpan di HP ini saja.</p><div class="stats"><div><b>${st.coins}</b>Koin</div><div><b>${st.fav.length}</b>Daftar Saya</div><div><b>${hc}</b>Ditonton</div></div><button class="btn wide" data-m="shop">Toko koin</button><a class="btn alt wide" href="legal.html">Kebijakan privasi dan syarat</a><button class="btn alt wide" data-m="reset">Hapus semua data</button></div>`}
+function kat(){const s=$("#cm");
+ s.innerHTML=`<div class="box"><h2>Kategori</h2><div class="kg">${GS.map(g=>`<button class="chip ${g==gen?"on":""}" data-g="${g}">${g}</button>`).join("")}</div></div>`;
+ s.classList.add("open");
+ s.onclick=ev=>{const b=ev.target.closest("[data-g]");if(b){gen=b.dataset.g;sort="";home()}if(b||ev.target==s)s.classList.remove("open")}}
+$("#main").onclick=e=>{const s=e.target.closest("[data-s]"),m=e.target.closest("[data-m]"),c=e.target.closest("[data-i]");
+ if(s){const k=s.dataset.s;if(k=="kat")return kat();if(k=="plus")return toast("Lampion Plus hanya demo. Iklan di aplikasi ini memang simulasi.");sort=sort==k?"":k;return home()}
+ if(m){const k=m.dataset.m;if(k=="shop")return shop();if(!m.dataset.c){m.dataset.c=1;m.textContent="Ketuk lagi untuk menghapus semua";return}try{localStorage.removeItem("lampion")}catch(x){}location.reload()}
+ if(c)c.dataset.r?play(+c.dataset.i,+c.dataset.r):detail(+c.dataset.i)};
 function detail(i){
  const d=D[i],f=st.fav.includes(i),s=$("#sheet");
  s.innerHTML=`<button class="x" id="cl" aria-label="Tutup">✕</button><div class="top">${poster(d)}<div><h2>${d.t}</h2><p>${d.g} · ${N} episode</p><p>${d.s}</p></div></div>
@@ -224,6 +283,13 @@ function cmt(i,e){const k=i+"-"+e,s=$("#cm");paused=true;
 $("#coin").onclick=shop;
 $("#q").oninput=ev=>{q=ev.target.value.toLowerCase().replace(/[<>&"']/g,"").trim();home()};
 const td=new Date().toDateString();if(st.day!=td){st.day=td;st.coins+=10;save();setTimeout(()=>toast("Hadiah harian: +10 koin"),700)}
+document.querySelector("nav").onclick=e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.n;
+ if(k=="cup")return play(Math.floor(Math.random()*D.length),0);
+ if(k=="gift")return shop();
+ tab={home:0,fav:1,me:2}[k];sort="";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x==b));home()};
+{const oi=$("#q").oninput;$("#q").oninput=ev=>{if(tab==2)document.querySelector("[data-n=home]").click();oi(ev)}}
+$("#qb").onclick=()=>$("#q").blur();
+$("#q").placeholder="Cari "+D[Math.floor(Math.random()*D.length)].t;
 home();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script>
